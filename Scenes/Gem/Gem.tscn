@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bn38hjcsyacsb"]
+
+[ext_resource type="Texture2D" uid="uid://bxy51xbpuhkee" path="res://assets/element_red_diamond.png" id="1_3lq18"]
+[ext_resource type="Script" uid="uid://cxehwoskvpwnv" path="res://Scenes/Gem/Gem.gd" id="1_t8ohe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3lq18"]
+size = Vector2(34.6482, 34.6482)
+
+[node name="Gem" type="Area2D"]
+script = ExtResource("1_t8ohe")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 24)
+texture = ExtResource("1_3lq18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.98023e-07, 24)
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_3lq18")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
